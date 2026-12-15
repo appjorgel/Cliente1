@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Punto de Ventas</title>
+<style>
+:root{--pri:#0b3d4f;--ver:#0f7a6d;--verc:#e3f3ef;--fon:#f3f1ea;--tar:#fff;--txt:#1f2d36;--sua:#6b7780;--lin:#e1e4e6;--amb:#b26a00;--ambf:#fff3d9;--rojo:#b3261e;--rojof:#fde7e5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fon);color:var(--txt);font:16px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:var(--pri);color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));position:sticky;top:0;z-index:20}
+.top .fila{display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{background:#ffffff26;border:0;color:#fff;border-radius:16px;padding:5px 11px;font-size:13px}
+#pill{margin-top:8px;display:inline-block;border:0;border-radius:14px;padding:4px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.pill-ok{background:#d7f2e5;color:#0a5a3a}.pill-pen{background:#ffe2a8;color:#7a4700}.pill-off{background:#ffd5d1;color:#8c1d16}.pill-sync{background:#dbe7ff;color:#1c3d85}
+.banner{margin:10px 12px 0;padding:11px 13px;border-radius:12px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner b{display:block}.banner .acc{display:flex;gap:8px;margin-left:auto}
+.b-pen{background:var(--ambf);border:1px solid #f0c36b;color:#6b4300}.b-rech{background:var(--rojof);border:1px solid #f1a9a3;color:#7a1610}.b-off{background:#e8eef4;border:1px solid #c5d3e0;color:#2c4257}
+main{padding:12px 12px 92px;max-width:760px;margin:0 auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--lin);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:12px;color:var(--sua);position:relative}
+nav.tabs button .ic{display:block;font-size:20px;line-height:1.1}
+nav.tabs button.on{color:var(--ver);font-weight:700}
+nav.tabs .bd{position:absolute;top:3px;left:55%;background:var(--rojo);color:#fff;border-radius:9px;min-width:18px;padding:0 5px;font-size:11px;line-height:18px}
+.card{background:var(--tar);border-radius:14px;padding:13px;margin-bottom:11px;box-shadow:0 1px 3px #0001}
+.card h3{margin:0 0 8px;font-size:16px}
+h2.sec{font-size:15px;margin:16px 4px 8px;color:var(--pri)}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--ver);color:#fff;font-weight:700;cursor:pointer}
+.btn.sec{background:#e4ecee;color:var(--pri)}.btn.pel{background:var(--rojo)}.btn.peq{padding:7px 12px;font-size:14px}.btn.blk{display:block;width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9d0d4;border-radius:10px;background:#fff}
+label.f{display:block;font-size:13px;color:var(--sua);margin:10px 0 4px}
+.ayuda{font-size:12px;color:var(--sua);margin-top:3px}
+.fila2{display:flex;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--verc);border-radius:12px;padding:10px}.kpi small{display:block;color:var(--sua);font-size:12px}.kpi b{font-size:19px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--lin)}
+.item:last-child{border-bottom:0}.item .g{flex:1;min-width:0}.item .n{font-weight:600}.item .s{font-size:13px;color:var(--sua)}.item .r{text-align:right;white-space:nowrap}
+.cero{opacity:.5}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#e4ecee;color:var(--pri)}.tag.a{background:var(--ambf);color:var(--amb)}.tag.r{background:var(--rojof);color:var(--rojo)}
+.vacio{text-align:center;color:var(--sua);padding:22px 8px}
+.carro{position:sticky;bottom:64px}
+.lin{display:flex;align-items:center;gap:8px;padding:6px 0}.lin .nm{flex:1;min-width:0;font-size:14px}.lin input{width:76px;text-align:center;padding:8px}
+.q{width:34px;height:34px;border:0;border-radius:9px;background:#e4ecee;font-size:18px}
+.seg{display:flex;gap:8px}.seg label{flex:1;text-align:center;padding:10px;border:2px solid #c9d0d4;border-radius:11px;font-weight:600;cursor:pointer}
+.seg input{display:none}.seg input:checked+span{color:#fff}.seg label:has(input:checked){background:var(--ver);border-color:var(--ver);color:#fff}
+.ov{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.hoja{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.hoja h3{margin:0 0 4px}.hoja .acc{display:flex;gap:8px;margin-top:16px}.hoja .acc .btn{flex:1}
+.err{color:var(--rojo);font-size:14px;margin-top:10px}
+#toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:90;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#toast div{padding:12px 14px;border-radius:12px;font-weight:600;box-shadow:0 4px 14px #0004;pointer-events:auto}
+.t-ok{background:#0f7a6d;color:#fff}.t-warn{background:#ffe2a8;color:#5c3900}.t-err{background:var(--rojo);color:#fff}
+.login{max-width:380px;margin:9vh auto 0;padding:0 18px}.login h1{color:var(--pri);margin:0 0 4px}.login p{color:var(--sua);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 4px;border-bottom:1px solid var(--lin);text-align:left}td.n,th.n{text-align:right}
+.dif-n{color:var(--rojo);font-weight:700}.dif-p{color:var(--ver);font-weight:700}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div id="raiz"></div>
+<script src="config.js"></script>
+<script>
+'use strict';
+/* ===================== utilidades ===================== */
+const CFG = window.PUNTO_CONFIG || {};
+const NOMBRE_BASE = 'Punto de Ventas';
+/* Nombre del punto: el que fijó el administrador (nube) > el último conocido en este teléfono > config.js */
+function nombreNeg() {
+  const pend = S.cola.filter(o => o.tipo === 'fijar_nombre').pop();
+  if (pend) return pend.nombre;
+  return (S.snap && S.snap.nombre) || LS.get('nombre', '') || CFG.nombre || NOMBRE_BASE;
+}
+const $ = (s, e) => (e || document).querySelector(s);
+/* append seguro: ignora null/false/undefined y acepta listas (evita que aparezca el texto "null") */
+(function () {
+  const orig = Element.prototype.append;
+  Element.prototype.append = function (...a) { return orig.apply(this, a.flat(Infinity).filter(x => x != null && x !== false)); };
+})();
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  kids.flat(Infinity).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+const num = x => { const n = Number(String(x).replace(',', '.')); return isFinite(n) && String(x).trim() !== '' ? n : NaN; };
+const r3 = x => Math.round(x * 1000) / 1000;
+const fm = n => Number(n || 0).toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fq = n => Number(r3(n || 0)).toLocaleString('es', { maximumFractionDigits: 3 });
+const pad = n => (n < 10 ? '0' : '') + n;
+const isoLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+const hoy = () => isoLocal(new Date()).slice(0, 10);
+const hora = iso => iso ? iso.slice(11, 16) : '';
+const fdia = d => d ? d.split('-').reverse().join('/') : '';
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now() + Math.random().toString(16).slice(2));
+async function sha256(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const tokenDe = (usuario, pin) => sha256(usuario.toLowerCase() + ':' + pin);
+
+/* ===================== estado persistente ===================== */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('punto.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('punto.' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const S = {
+  sesion: LS.get('sesion', null),      // {usuario, rol, token}
+  snap: LS.get('snap', null),
+  cola: LS.get('cola', []),            // operaciones pendientes
+  dueno: LS.get('dueno', ''),          // usuario dueño de la cola
+  rech: LS.get('rech', []),            // operaciones rechazadas por el servidor
+  conocidos: LS.get('conocidos', {}),  // credenciales verificadas para entrar sin conexion
+  ultSync: LS.get('ultSync', ''),
+  tab: '', dia: hoy(), enLinea: true, sincronizando: false, ultFallo: 0, cart: [], filtro: '', verInact: false
+};
+function guardar() {
+  LS.set('sesion', S.sesion); LS.set('snap', S.snap); LS.set('cola', S.cola); LS.set('dueno', S.dueno);
+  LS.set('rech', S.rech); LS.set('conocidos', S.conocidos); LS.set('ultSync', S.ultSync);
+}
+const esAdmin = () => S.sesion && S.sesion.rol === 'admin';
+
+/* ===================== avisos en pantalla ===================== */
+function aviso(texto, tipo, ms) {
+  const d = h('div', { class: 't-' + (tipo || 'ok') }, texto);
+  $('#toast').append(d);
+  setTimeout(() => d.remove(), ms || (tipo === 'ok' ? 3500 : 7000));
+}
+
+/* ===================== comunicacion con el servidor ===================== */
+async function pedir(cuerpo, ms) {
+  if (!CFG.url || CFG.url.startsWith('PEGUE')) throw new Error('config');
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 20000);
+  try {
+    const r = await fetch(CFG.url, { method: 'POST', body: JSON.stringify(cuerpo), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+let pendienteSync = null;
+async function sincronizar(opc) {
+  opc = opc || {};
+  if (!S.sesion) return false;
+  if (pendienteSync) return pendienteSync;
+  if (opc.rapido && Date.now() - S.ultFallo < 15000) return false;       // acaba de fallar: no esperar de nuevo
+  pendienteSync = (async () => {
+    await Promise.resolve();
+    S.sincronizando = true; pintarEstado();
+    const lote = S.cola.slice();
+    try {
+      const res = await pedir({ accion: 'sync', usuario: S.sesion.usuario, token: S.sesion.token, ops: lote, dia: S.dia }, opc.rapido ? 8000 : 25000);
+      if (!res.ok) {
+        if (res.codigo === 'auth') { aviso('Su clave ya no es válida. Entre de nuevo.', 'err'); S.sesion = null; guardar(); render(); return false; }
+        throw new Error(res.error || 'Error del servidor');
+      }
+      const hechas = {};
+      (res.results || []).forEach(r => { hechas[r.id] = r; });
+      S.cola = S.cola.filter(o => !hechas[o.id]);
+      lote.forEach(o => {
+        const r = hechas[o.id];
+        if (r && !r.ok) { S.rech.push({ op: o, msg: r.msg, fecha: isoLocal(new Date()) }); }
+      });
+      avisarNovedades(res.snapshot);
+      S.snap = res.snapshot;
+      if (res.snapshot.nombre) LS.set('nombre', res.snapshot.nombre);
+      S.ultSync = isoLocal(new Date());
+      S.enLinea = true;
+      if (!S.cola.length) S.dueno = '';
+      guardar();
+      return true;
+    } catch (e) {
+      S.enLinea = false; S.ultFallo = Date.now();
+      return false;
+    } finally {
+      S.sincronizando = false; pendienteSync = null; render();
+    }
+  })();
+  return pendienteSync;
+}
+
+function avisarNovedades(nuevo) {
+  try {
+    const atr = (() => { const sv = S.snap; S.snap = nuevo; const r = cierreAtrasado(); S.snap = sv; return r; })();
+    if (atr && LS.get('recordatorio.' + S.sesion.usuario, '') !== hoy()) {
+      LS.set('recordatorio.' + S.sesion.usuario, hoy());
+      aviso('⏰ Falta el cierre del punto: hay ventas desde el ' + fdia(atr) + ' sin cierre.', 'warn', 15000);
+    }
+    let vistos = LS.get('avisados.' + S.sesion.usuario, null);
+    if (vistos === null) { vistos = (nuevo.informes || []).map(x => 'i' + x.id); LS.set('avisados.' + S.sesion.usuario, vistos); }
+    const ids = [];
+    if (S.sesion.rol === 'admin') (nuevo.cierres || []).forEach(x => ids.push('c' + x.id + ' ' + x.usuario + ' ' + hora(x.fecha)));
+    (nuevo.informes || []).forEach(x => ids.push('i' + x.id));
+    const frescos = ids.filter(k => vistos.indexOf(k.split(' ')[0]) < 0);
+    frescos.forEach(k => {
+      if (k[0] === 'c') aviso('🔔 ' + k.split(' ')[1] + ' envió el cierre del punto (' + k.split(' ')[2] + '). Revíselo en Control.', 'warn', 12000);
+      else aviso('📄 Se emitió un informe de diferencias del inventario. Véalo en ' + (S.sesion.rol === 'admin' ? 'Control' : 'Cierre') + '.', 'warn', 12000);
+      vistos.push(k.split(' ')[0]);
+    });
+    if (frescos.length && navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    LS.set('avisados.' + S.sesion.usuario, vistos.slice(-200));
+  } catch (e) { }
+}
+
+/* Registra una operacion: intenta sincronizar antes y despues, y avisa el resultado. */
+async function operar(op, descripcion) {
+  op.id = uid(); op.ts = isoLocal(new Date()); op.dia = hoy();
+  if (S.cola.length) await sincronizar({ rapido: true });
+  S.cola.push(op); S.dueno = S.sesion.usuario; guardar(); render();
+  const nRech = S.rech.length;
+  await sincronizar({ rapido: false });
+  const sigue = S.cola.some(o => o.id === op.id);
+  if (sigue) {
+    aviso('⚠ ' + descripcion + ': guardada en el teléfono. PENDIENTE de sincronizar (' + (S.enLinea ? 'reintente' : 'sin conexión') + ').', 'warn');
+    return { ok: true, pendiente: true };
+  }
+  if (S.rech.length > nRech) {
+    const r = S.rech[S.rech.length - 1];
+    aviso('✖ ' + descripcion + ' fue rechazada: ' + r.msg, 'err');
+    return { ok: false, msg: r.msg };
+  }
+  aviso('✔ ' + descripcion + ' (sincronizada)', 'ok');
+  return { ok: true };
+}
+
+/* ===================== vista local = ultima descarga + pendientes ===================== */
+function vista() {
+  const m = {};
+  (S.snap ? S.snap.productos : []).forEach(p => { m[p.id] = Object.assign({}, p); });
+  let tr = S.snap ? S.snap.traslados.slice() : [];
+  S.cola.forEach(op => {
+    const p = m[op.idProd];
+    switch (op.tipo) {
+      case 'venta': op.lineas.forEach(l => { if (m[l.idProd]) m[l.idProd].st = r3(m[l.idProd].st - l.cant); }); break;
+      case 'recibir_traslado': {
+        const t = tr.find(x => x.id === op.idTraslado);
+        if (t && m[t.idProd]) { m[t.idProd].st = r3(m[t.idProd].st + op.cantRecibida); if (m[t.idProd].sa !== undefined) m[t.idProd].sa = r3(m[t.idProd].sa + t.cant - op.cantRecibida); }
+        tr = tr.filter(x => x !== t); break;
+      }
+      case 'traslado': if (p && p.sa !== undefined) p.sa = r3(p.sa - op.cant); break;
+      case 'entrada_almacen': if (p && p.sa !== undefined) { p.sa = r3(p.sa + op.cant); p.pv = op.precioVenta; } break;
+      case 'ajuste': if (p) { if (op.ubicacion === 'tienda') p.st = op.nueva; else if (p.sa !== undefined) p.sa = op.nueva; } break;
+      case 'fijar_precios': if (p) { p.costo = op.costo; p.pv = op.precioVenta; } break;
+    }
+  });
+  return { prods: Object.values(m).sort((a, b) => a.d.localeCompare(b.d, 'es')), traslados: tr };
+}
+const pendientesDe = tipo => S.cola.filter(o => o.tipo === tipo);
+
+/* ===================== formularios en hoja inferior ===================== */
+function hoja(titulo, subtitulo, contenido, acciones) {
+  const ov = h('div', { class: 'ov', onclick: e => { if (e.target === ov) ov.remove(); } },
+    h('div', { class: 'hoja' }, h('h3', null, titulo), subtitulo ? h('div', { class: 'ayuda' }, subtitulo) : null, contenido, acciones));
+  document.body.append(ov);
+  return ov;
+}
+function formulario(titulo, subtitulo, campos, textoOk, alEnviar) {
+  const refs = {};
+  const cuerpo = h('div', null);
+  campos.forEach(c => {
+    let el;
+    if (c.tipo === 'select') el = h('select', null, c.op.map(o => h('option', { value: o[0], selected: String(o[0]) === String(c.v) }, o[1])));
+    else if (c.tipo === 'area') el = h('textarea', { rows: 2 });
+    else el = h('input', { type: c.tipo || 'text', inputmode: c.tipo === 'number' ? 'decimal' : (c.im || null), autocomplete: 'off' });
+    if (c.tipo === 'number') el.type = 'text';
+    if (c.v !== undefined && c.tipo !== 'select') el.value = c.v;
+    if (c.ph) el.placeholder = c.ph;
+    refs[c.n] = el;
+    cuerpo.append(h('label', { class: 'f' }, c.t + (c.req ? ' *' : '')), el, c.ayuda ? h('div', { class: 'ayuda' }, c.ayuda) : null);
+  });
+  const err = h('div', { class: 'err' });
+  const ok = h('button', { class: 'btn' }, textoOk);
+  const ov = hoja(titulo, subtitulo, h('div', null, cuerpo, err), h('div', { class: 'acc' }, h('button', { class: 'btn sec', onclick: () => ov.remove() }, 'Cancelar'), ok));
+  ok.addEventListener('click', async () => {
+    const v = {};
+    for (const c of campos) {
+      let x = refs[c.n].value.trim();
+      if (c.req && x === '') { err.textContent = 'Falta: ' + c.t; refs[c.n].focus(); return; }
+      if (c.tipo === 'number' && x !== '') { x = num(x); if (isNaN(x)) { err.textContent = 'Número no válido: ' + c.t; return; } }
+      v[c.n] = x;
+    }
+    ok.disabled = true;
+    const r = await alEnviar(v);
+    ok.disabled = false;
+    if (typeof r === 'string') { err.textContent = r; return; }
+    ov.remove();
+  });
+  setTimeout(() => { const p = cuerpo.querySelector('input,select,textarea'); if (p) p.focus(); }, 80);
+  return ov;
+}
+function confirmar(titulo, texto, textoOk, peligro) {
+  return new Promise(res => {
+    const ov = hoja(titulo, null, h('p', null, texto), h('div', { class: 'acc' },
+      h('button', { class: 'btn sec', onclick: () => { ov.remove(); res(false); } }, 'Cancelar'),
+      h('button', { class: 'btn' + (peligro ? ' pel' : ''), onclick: () => { ov.remove(); res(true); } }, textoOk)));
+  });
+}
+
+/* ===================== acceso ===================== */
+function pantallaLogin() {
+  const u = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'none', placeholder: 'Usuario' });
+  const p = h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'current-password', placeholder: 'Clave' });
+  const e = h('div', { class: 'err' });
+  const b = h('button', { class: 'btn blk', style: 'margin-top:16px' }, 'Entrar');
+  const noCfg = !CFG.url || CFG.url.startsWith('PEGUE');
+  async function entrar() {
+    const usuario = u.value.trim();
+    if (!usuario || !p.value) { e.textContent = 'Escriba usuario y clave.'; return; }
+    b.disabled = true; e.textContent = '';
+    const token = await tokenDe(usuario, p.value);
+    const nombre = Object.keys(S.conocidos).find(k => k.toLowerCase() === usuario.toLowerCase()) || usuario;
+    if (S.cola.length && S.dueno && S.dueno.toLowerCase() !== usuario.toLowerCase()) {
+      e.textContent = 'Hay ' + S.cola.length + ' operación(es) pendiente(s) de ' + S.dueno + '. Debe entrar con ese usuario para sincronizarlas.';
+      b.disabled = false; return;
+    }
+    try {
+      const r = await pedir({ accion: 'sync', usuario, token, ops: [], dia: S.dia }, 15000);
+      if (!r.ok) { e.textContent = r.error || 'No se pudo entrar.'; b.disabled = false; return; }
+      S.sesion = { usuario: r.snapshot.usuario, rol: r.snapshot.rol, token };
+      S.conocidos[r.snapshot.usuario] = { rol: r.snapshot.rol, token };
+      S.snap = r.snapshot; S.ultSync = isoLocal(new Date()); S.enLinea = true;
+    } catch (x) {
+      const k = S.conocidos[nombre];
+      if (k && k.token === token && S.snap && S.snap.usuario === nombre) {
+        S.sesion = { usuario: nombre, rol: k.rol, token }; S.enLinea = false;
+        aviso('Sin conexión: entró con los últimos datos descargados.', 'warn');
+      } else {
+        e.textContent = noCfg ? 'La app aún no está configurada (falta la dirección del servidor en config.js).' : 'No hay conexión. Para entrar sin conexión debe haber entrado antes con este usuario en este teléfono.';
+        b.disabled = false; return;
+      }
+    }
+    S.tab = esAdmin() ? 'resumen' : 'vender';
+    guardar(); render(); sincronizar();
+  }
+  b.addEventListener('click', entrar);
+  p.addEventListener('keydown', ev => { if (ev.key === 'Enter') entrar(); });
+  return h('div', { class: 'login' }, h('h1', null, nombreNeg()), h('p', null, 'Inicie sesión para continuar'),
+    h('label', { class: 'f' }, 'Usuario'), u, h('label', { class: 'f' }, 'Clave'), p, b, e,
+    noCfg ? h('p', { class: 'err' }, 'Falta configurar la dirección del servidor en config.js') : null);
+}
+
+async function salir() {
+  if (S.cola.length) {
+    await sincronizar();
+    if (S.cola.length) { aviso('No puede cerrar sesión: hay ' + S.cola.length + ' operación(es) sin sincronizar. Conéctese a internet e inténtelo de nuevo.', 'err'); return; }
+  }
+  S.sesion = null; S.cart = []; guardar(); render();
+}
+
+/* ===================== barra superior y avisos de sincronizacion ===================== */
+function pintarEstado() {
+  const p = $('#pill'); if (!p) return;
+  const n = S.cola.length;
+  let t, c;
+  if (S.sincronizando) { t = '↻ Sincronizando…'; c = 'pill-sync'; }
+  else if (n) { t = '⚠ ' + n + ' pendiente' + (n > 1 ? 's' : '') + ' de sincronizar'; c = 'pill-pen'; }
+  else if (!S.enLinea) { t = '○ Sin conexión (datos de ' + hora(S.ultSync) + ')'; c = 'pill-off'; }
+  else { t = '✔ Sincronizado ' + hora(S.ultSync); c = 'pill-ok'; }
+  p.textContent = t; p.className = c;
+}
+function barraSuperior() {
+  return h('header', { class: 'top' },
+    h('div', { class: 'fila' }, h('h1', null, nombreNeg()),
+      h('button', { class: 'chip', onclick: menuUsuario }, S.sesion.usuario + ' · ' + (esAdmin() ? 'admin' : 'dependiente'))),
+    h('button', { id: 'pill', onclick: () => sincronizar().then(ok => aviso(ok ? '✔ Sincronizado' : '⚠ No se pudo conectar con el servidor.', ok ? 'ok' : 'warn')) }));
+}
+function banners() {
+  const out = [];
+  if (S.cola.length) {
+    out.push(h('div', { class: 'banner b-pen' }, h('div', null, h('b', null, '⚠ ' + S.cola.length + ' operación(es) sin sincronizar con la nube'),
+      S.enLinea ? 'Se enviarán en cuanto el servidor responda.' : 'No hay conexión: quedan guardadas en este teléfono. No borre los datos del navegador hasta que se envíen.'),
+      h('div', { class: 'acc' }, h('button', { class: 'btn peq', onclick: () => sincronizar().then(ok => aviso(ok ? '✔ Todo sincronizado' : '⚠ Sigue sin conexión con el servidor.', ok ? 'ok' : 'warn')) }, 'Sincronizar'),
+        h('button', { class: 'btn peq sec', onclick: verCola }, 'Ver'))));
+  } else if (!S.enLinea) {
+    out.push(h('div', { class: 'banner b-off' }, h('div', null, h('b', null, 'Sin conexión'), 'Trabajando con los últimos datos descargados (' + hora(S.ultSync) + ').')));
+  }
+  const atr = cierreAtrasado();
+  if (atr) out.push(h('div', { class: 'banner b-rech' }, h('div', null, h('b', null, '⏰ Falta el cierre del punto'), 'Hay ventas desde el ' + fdia(atr) + ' sin cierre. ' + (esAdmin() ? 'Pídale al dependiente que cuente el inventario.' : 'Cuando pueda, cuente el inventario y envíe el cierre.')),
+    esAdmin() ? null : h('div', { class: 'acc' }, h('button', { class: 'btn peq pel', onclick: () => { S.tab = 'cierre'; render(); window.scrollTo(0, 0); } }, 'Hacer cierre'))));
+  if (esAdmin() && S.snap) {
+    const yaRev = new Set(pendientesDe('revisar_cierre').map(o => o.idCierre));
+    const np = (S.snap.cierres || []).filter(x => !yaRev.has(x.id)).length;
+    if (np) out.push(h('div', { class: 'banner b-pen', style: 'background:#e3f3ef;border-color:#9fd2c7;color:#0b4f45' }, h('div', null, h('b', null, '🔔 ' + np + ' cierre(s) del punto esperan su revisión'), 'El dependiente ya contó el inventario.'),
+      h('div', { class: 'acc' }, h('button', { class: 'btn peq', onclick: () => { S.tab = 'control'; render(); window.scrollTo(0, 0); } }, 'Revisar'))));
+  }
+  if (S.rech.length) {
+    out.push(h('div', { class: 'banner b-rech' }, h('div', null, h('b', null, '✖ ' + S.rech.length + ' operación(es) rechazada(s) por el servidor'), 'Revíselas: no se aplicaron.'),
+      h('div', { class: 'acc' }, h('button', { class: 'btn peq pel', onclick: verRechazadas }, 'Revisar'))));
+  }
+  return out;
+}
+/* Alerta: hubo ventas en un día anterior y desde entonces no se ha hecho el cierre del punto */
+function cierreAtrasado() {
+  if (!S.snap) return '';
+  let uv = S.snap.ultimaVenta || '';
+  S.cola.forEach(o => { if (o.tipo === 'venta' && (o.ts || '') > uv) uv = o.ts; });
+  let uc = S.snap.ultimoCierre || '';
+  S.cola.forEach(o => { if (o.tipo === 'conteo_dia' && (o.ts || '') > uc) uc = o.ts; });
+  if (uv && uc < uv && uv.slice(0, 10) < hoy()) return uv.slice(0, 10);
+  return '';
+}
+function descOp(o) {
+  const m = { venta: 'Venta', recibir_traslado: 'Recepción de traslado', conteo_dia: 'Conteo del día', traslado: 'Traslado a tienda', entrada_almacen: 'Entrada a almacén', ajuste: 'Ajuste',
+    fijar_precios: 'Cambio de precios', retiro_punto: 'Retiro del punto', crear_producto: 'Producto nuevo', editar_producto: 'Edición de producto', anular_traslado: 'Anulación de traslado',
+    revisar_cierre: 'Revisión de conteo', crear_usuario: 'Usuario nuevo', estado_usuario: 'Estado de usuario', cambiar_token: 'Cambio de clave' };
+  let x = m[o.tipo] || o.tipo;
+  if (o.tipo === 'venta') x += ' (' + o.lineas.length + ' producto(s), ' + o.forma + ')';
+  return x + ' · ' + hora(o.ts);
+}
+function verCola() {
+  const c = h('div', null, S.cola.map(o => h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, descOp(o)), h('div', { class: 's' }, fdia(o.dia))))));
+  hoja('Pendientes de sincronizar', 'Estas operaciones están guardadas en el teléfono y se enviarán al servidor.', c, h('div', { class: 'acc' }, h('button', { class: 'btn', onclick: ev => { ev.target.closest('.ov').remove(); sincronizar(); } }, 'Sincronizar ahora')));
+}
+function verRechazadas() {
+  const c = h('div', null, S.rech.map((r, i) => h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, descOp(r.op)), h('div', { class: 's', style: 'color:var(--rojo)' }, r.msg)),
+    h('button', { class: 'btn peq sec', onclick: ev => { S.rech.splice(i, 1); guardar(); ev.target.closest('.ov').remove(); render(); if (S.rech.length) verRechazadas(); } }, 'Descartar'))));
+  hoja('Operaciones rechazadas', 'El servidor no las aplicó. Corrija la causa y vuelva a registrarlas si hace falta.', c, null);
+}
+function menuUsuario() {
+  const c = h('div', null,
+    h('button', { class: 'btn sec blk', style: 'margin-bottom:8px', onclick: ev => { ev.target.closest('.ov').remove(); cambiarClave(S.sesion.usuario); } }, 'Cambiar mi clave'),
+    h('button', { class: 'btn pel blk', onclick: ev => { ev.target.closest('.ov').remove(); salir(); } }, 'Cerrar sesión'));
+  hoja(S.sesion.usuario, esAdmin() ? 'Administrador' : 'Dependiente', c, null);
+}
+function cambiarClave(usuario) {
+  formulario('Cambiar clave de ' + usuario, null, [{ n: 'p1', t: 'Clave nueva', tipo: 'password', im: 'numeric', req: true }, { n: 'p2', t: 'Repita la clave', tipo: 'password', im: 'numeric', req: true }], 'Cambiar', async v => {
+    if (v.p1.length < 4) return 'Use al menos 4 caracteres.';
+    if (v.p1 !== v.p2) return 'Las claves no coinciden.';
+    const nuevo = await tokenDe(usuario, v.p1);
+    const propio = usuario.toLowerCase() === S.sesion.usuario.toLowerCase();
+    const r = await operar({ tipo: 'cambiar_token', usuario, nuevoToken: nuevo }, 'Clave cambiada');
+    if (r.ok && !r.pendiente && propio) { S.sesion.token = nuevo; S.conocidos[S.sesion.usuario].token = nuevo; guardar(); }
+    else if (r.ok && r.pendiente && propio) return 'Sin conexión: conéctese para cambiar la clave.';
+  });
+}
+
+/* ===================== VENDER ===================== */
+function pantallaVender() {
+  const V = vista();
+  const cont = h('div', null);
+  const busca = h('input', { type: 'search', placeholder: 'Buscar producto…', value: S.filtro, oninput: e => { S.filtro = e.target.value; lista(); } });
+  const lst = h('div', { class: 'card' });
+  const carro = h('div', { class: 'card carro' });
+  function enCarro(id) { return (S.cart.find(l => l.idProd === id) || {}).cant || 0; }
+  function lista() {
+    lst.replaceChildren();
+    const f = S.filtro.toLowerCase();
+    const ps = V.prods.filter(p => p.act && p.st > 0 && p.d.toLowerCase().includes(f));
+    if (!ps.length) lst.append(h('div', { class: 'vacio' }, V.prods.some(p => p.st > 0) ? 'Sin resultados.' : 'No hay productos en el inventario de la tienda.'));
+    ps.forEach(p => {
+      const disp = r3(p.st - enCarro(p.id));
+      lst.append(h('div', { class: 'item' + (disp <= 0 ? ' cero' : '') }, h('div', { class: 'g' }, h('div', { class: 'n' }, p.d), h('div', { class: 's' }, fm(p.pv) + ' · quedan ' + fq(disp) + ' ' + p.um)),
+        h('button', { class: 'btn peq', disabled: disp <= 0, onclick: () => { const l = S.cart.find(x => x.idProd === p.id); if (l) l.cant = r3(l.cant + 1 > p.st ? p.st : l.cant + 1); else S.cart.push({ idProd: p.id, cant: 1 }); lista(); cuenta(); } }, '＋')));
+    });
+  }
+  let forma = 'efectivo';
+  function cuenta() {
+    carro.replaceChildren();
+    if (!S.cart.length) { carro.append(h('div', { class: 'ayuda' }, 'Toque ＋ en un producto para agregarlo a la venta.')); return; }
+    let total = 0;
+    const lineas = S.cart.map((l, i) => {
+      const p = V.prods.find(x => x.id === l.idProd); total += l.cant * p.pv;
+      const inp = h('input', { type: 'text', inputmode: 'decimal', value: l.cant, onchange: e => { let v = num(e.target.value); if (isNaN(v) || v <= 0) v = 1; if (v > p.st) { v = p.st; aviso('Máximo disponible: ' + fq(p.st) + ' ' + p.um, 'warn'); } l.cant = r3(v); lista(); cuenta(); } });
+      return h('div', { class: 'lin' }, h('div', { class: 'nm' }, h('b', null, p.d), h('div', { class: 's', style: 'font-size:12px;color:var(--sua)' }, fm(p.pv) + ' × ' + p.um + ' = ' + fm(l.cant * p.pv))),
+        h('button', { class: 'q', onclick: () => { l.cant = r3(l.cant - 1); if (l.cant <= 0) S.cart.splice(i, 1); lista(); cuenta(); } }, '−'), inp,
+        h('button', { class: 'q', onclick: () => { if (l.cant + 1 > p.st) { aviso('Máximo disponible: ' + fq(p.st) + ' ' + p.um, 'warn'); return; } l.cant = r3(l.cant + 1); lista(); cuenta(); } }, '+'));
+    });
+    const nro = h('input', { type: 'text', placeholder: 'Nº de operación', autocomplete: 'off' });
+    const tel = h('input', { type: 'tel', placeholder: 'Teléfono del cliente', autocomplete: 'off' });
+    const extra = h('div', { style: 'display:none;margin-top:8px' }, nro, h('div', { style: 'height:8px' }), tel);
+    const seg = h('div', { class: 'seg', style: 'margin-top:8px' },
+      h('label', null, h('input', { type: 'radio', name: 'fp', value: 'efectivo', checked: forma === 'efectivo', onchange: () => { forma = 'efectivo'; extra.style.display = 'none'; } }), 'Efectivo'),
+      h('label', null, h('input', { type: 'radio', name: 'fp', value: 'transferencia', checked: forma === 'transferencia', onchange: () => { forma = 'transferencia'; extra.style.display = 'block'; } }), 'Transferencia'));
+    if (forma === 'transferencia') extra.style.display = 'block';
+    const reg = h('button', { class: 'btn blk', style: 'margin-top:10px', onclick: async () => {
+      if (forma === 'transferencia') {
+        if (!nro.value.trim()) { aviso('Escriba el número de operación de la transferencia.', 'err'); nro.focus(); return; }
+        if (tel.value.replace(/\D/g, '').length < 8) { aviso('Escriba el teléfono del cliente (8 dígitos o más).', 'err'); tel.focus(); return; }
+      }
+      reg.disabled = true;
+      const op = { tipo: 'venta', lineas: S.cart.map(l => ({ idProd: l.idProd, cant: l.cant })), forma };
+      if (forma === 'transferencia') { op.nroOp = nro.value.trim(); op.telefono = tel.value.trim(); }
+      const tot = total;
+      S.cart = []; forma = 'efectivo';
+      await operar(op, 'Venta de ' + fm(tot));
+    } }, 'Registrar venta · ' + fm(total));
+    carro.append(h('h3', null, 'Venta actual'), ...lineas, seg, extra, reg);
+  }
+  lista(); cuenta();
+  cont.append(h('div', { style: 'margin-bottom:10px' }, busca), lst, carro);
+  return cont;
+}
+
+/* ===================== RECIBIR TRASLADOS ===================== */
+function pantallaRecibir() {
+  const V = vista();
+  const c = h('div', null, h('h2', { class: 'sec' }, 'Productos enviados desde el almacén'));
+  if (!V.traslados.length) c.append(h('div', { class: 'card vacio' }, 'No hay traslados por validar.'));
+  V.traslados.forEach(t => {
+    const rec = h('input', { type: 'text', inputmode: 'decimal', value: t.cant });
+    c.append(h('div', { class: 'card' }, h('h3', null, t.d), h('div', { class: 's', style: 'color:var(--sua);font-size:14px' }, 'Enviado: ' + fq(t.cant) + ' ' + t.um + ' · ' + fdia((t.fecha || '').slice(0, 10)) + ' por ' + t.por + (t.nota ? ' · ' + t.nota : '')),
+      h('label', { class: 'f' }, 'Cantidad recibida (cuente el producto)'), rec,
+      h('button', { class: 'btn blk', style: 'margin-top:10px', onclick: async ev => {
+        const v = num(rec.value);
+        if (isNaN(v) || v < 0 || v > t.cant) { aviso('La cantidad recibida debe estar entre 0 y ' + fq(t.cant), 'err'); return; }
+        if (v !== t.cant && !await confirmar('Hay diferencia', 'Recibió ' + fq(v) + ' de ' + fq(t.cant) + ' ' + t.um + '. La diferencia regresa al almacén. ¿Confirmar?', 'Confirmar')) return;
+        ev.target.disabled = true;
+        await operar({ tipo: 'recibir_traslado', idTraslado: t.id, cantRecibida: v }, 'Recepción de ' + t.d);
+      } }, 'Confirmar recepción')));
+  });
+  return c;
+}
+
+/* ===================== RESUMEN DEL DIA ===================== */
+function pantallaResumen() {
+  const c = h('div', null);
+  const fecha = h('input', { type: 'date', value: S.dia, max: hoy(), onchange: e => { S.dia = e.target.value || hoy(); sincronizar().then(() => render()); } });
+  c.append(h('div', { class: 'fila2' }, h('div', { style: 'flex:1' }, fecha), h('button', { class: 'btn sec peq', onclick: () => sincronizar() }, '↻')));
+  const R = S.snap && S.snap.resumen && S.snap.resumen.dia === S.dia ? S.snap.resumen : null;
+  if (!R) { c.append(h('div', { class: 'card vacio' }, 'Descargando el resumen de ' + fdia(S.dia) + '…')); return c; }
+  const pend = pendientesDe('venta').filter(o => o.dia === S.dia);
+  let pt = 0; const V = vista();
+  pend.forEach(o => o.lineas.forEach(l => { const p = V.prods.find(x => x.id === l.idProd); if (p) pt += l.cant * p.pv; }));
+  const k = (t, v) => h('div', { class: 'kpi' }, h('small', null, t), h('b', null, v));
+  c.append(h('div', { class: 'card' }, h('h3', null, 'Resumen del ' + fdia(R.dia)),
+    h('div', { class: 'grid2' }, k('Vendido', fm(R.vendido)), k('Ventas', R.ventas), k('En efectivo', fm(R.efectivo)), k('Por transferencia', fm(R.transferencias)),
+      esAdmin() ? k('Retiros del punto', fm(R.retiros)) : null, esAdmin() ? k('Efectivo neto', fm(R.efectivoNeto)) : null,
+      esAdmin() ? k('Ganancia', fm(R.ganancia)) : null),
+    pend.length ? h('div', { class: 'ayuda', style: 'color:var(--amb)' }, '⚠ Hay ' + pend.length + ' venta(s) sin sincronizar por ≈' + fm(pt) + ' que aún no están en estos totales.') : null));
+  if (R.items.length) c.append(h('div', { class: 'card' }, h('h3', null, 'Productos vendidos'), h('table', null,
+    h('tr', null, h('th', null, 'Producto'), h('th', { class: 'n' }, 'Cant.'), h('th', { class: 'n' }, 'Importe'), esAdmin() ? h('th', { class: 'n' }, 'Gan.') : null),
+    R.items.map(i => h('tr', null, h('td', null, i.d), h('td', { class: 'n' }, fq(i.cant) + ' ' + i.um), h('td', { class: 'n' }, fm(i.imp)), esAdmin() ? h('td', { class: 'n' }, fm(i.gan)) : null)))));
+  if (R.transf.length) c.append(h('div', { class: 'card' }, h('h3', null, 'Transferencias recibidas'), R.transf.map(t => h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, 'Operación ' + t.nro), h('div', { class: 's' }, 'Tel. ' + t.tel + ' · ' + hora(t.fecha))), h('div', { class: 'r' }, fm(t.importe))))));
+  if (esAdmin() && R.listaRetiros.length) c.append(h('div', { class: 'card' }, h('h3', null, 'Retiros del punto'), R.listaRetiros.map(t => h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, t.concepto), h('div', { class: 's' }, t.usuario)), h('div', { class: 'r' }, fm(t.importe))))));
+  return c;
+}
+
+/* ===================== INVENTARIO ===================== */
+function pantallaInventario() {
+  const V = vista();
+  const c = h('div', null);
+  const lst = h('div', { class: 'card' });
+  const busca = h('input', { type: 'search', placeholder: 'Buscar producto…', value: S.filtro, oninput: e => { S.filtro = e.target.value; pintar(); } });
+  const admin = esAdmin();
+  function pintar() {
+    lst.replaceChildren();
+    const f = S.filtro.toLowerCase();
+    const ps = V.prods.filter(p => p.d.toLowerCase().includes(f) && (admin ? (S.verInact || p.act) : p.act && p.st > 0));
+    if (!ps.length) lst.append(h('div', { class: 'vacio' }, 'Sin productos.'));
+    ps.forEach(p => {
+      const g = admin && p.costo > 0 ? Math.round((p.pv - p.costo) / p.costo * 100) : null;
+      const sub = admin ? 'Tienda ' + fq(p.st) + ' · Almacén ' + fq(p.sa) + ' ' + p.um + ' · costo ' + fm(p.costo) + (g !== null ? ' · +' + g + '%' : '') : null;
+      lst.append(h('div', { class: 'item' + (!p.act ? ' cero' : ''), onclick: admin ? () => accionesProducto(p) : null, style: admin ? 'cursor:pointer' : null },
+        h('div', { class: 'g' }, h('div', { class: 'n' }, p.d, !p.act ? h('span', { class: 'tag r', style: 'margin-left:6px' }, 'inactivo') : null), h('div', { class: 's' }, sub || (fm(p.pv)))),
+        h('div', { class: 'r' }, admin ? h('b', null, fm(p.pv)) : h('b', null, fq(p.st) + ' ' + p.um))));
+    });
+  }
+  c.append(h('div', { class: 'fila2', style: 'margin-bottom:10px' }, h('div', { style: 'flex:1' }, busca),
+    admin ? h('button', { class: 'btn', onclick: nuevoProducto }, '＋ Nuevo') : null));
+  if (admin) {
+    let vc = 0, vv = 0;
+    V.prods.filter(p => p.act).forEach(p => { const q = p.st + (p.sa || 0); vc += q * p.costo; vv += q * p.pv; });
+    c.append(h('div', { class: 'card' }, h('div', { class: 'grid2' }, h('div', { class: 'kpi' }, h('small', null, 'Valor a costo'), h('b', null, fm(vc))), h('div', { class: 'kpi' }, h('small', null, 'Valor a venta'), h('b', null, fm(vv)))),
+      h('div', { class: 'ayuda', style: 'margin-top:6px' }, 'Ganancia estimada: ' + fm(vv - vc) + ' (tienda + almacén). Toque un producto para operar.'),
+      h('label', { class: 'f', style: 'display:flex;gap:8px;align-items:center' }, h('input', { type: 'checkbox', style: 'width:auto', checked: S.verInact, onchange: e => { S.verInact = e.target.checked; pintar(); } }), 'Mostrar inactivos')));
+  }
+  c.append(btnPDF(admin ? 'Inventario en PDF (WhatsApp)' : 'Inventario en PDF (WhatsApp)', pdfInventario));
+  if (admin) c.append(btnPDF('Hoja de conteo físico en PDF', pdfHojaConteo));
+  pintar(); c.append(lst);
+  return c;
+}
+function nuevoProducto() {
+  formulario('Producto nuevo', 'Los precios los puede fijar aquí o al dar la primera entrada al almacén.', [
+    { n: 'descripcion', t: 'Descripción', req: true }, { n: 'um', t: 'Unidad de medida (u, lb, pq, bot…)', req: true },
+    { n: 'costo', t: 'Precio de costo', tipo: 'number' }, { n: 'precioVenta', t: 'Precio de venta', tipo: 'number' }], 'Crear', async v => {
+    const r = await operar(Object.assign({ tipo: 'crear_producto' }, v), 'Producto creado: ' + v.descripcion);
+    if (r.pendiente) return 'Sin conexión: el producto nuevo se creará al sincronizar.';
+  });
+}
+function accionesProducto(p) {
+  const b = (t, f, cl) => h('button', { class: 'btn ' + (cl || 'sec') + ' blk', style: 'margin-top:8px', onclick: ev => { ev.target.closest('.ov').remove(); f(); } }, t);
+  hoja(p.d, 'Tienda ' + fq(p.st) + ' · Almacén ' + fq(p.sa) + ' ' + p.um + ' · costo ' + fm(p.costo) + ' · venta ' + fm(p.pv),
+    h('div', null, b('Entrada al almacén (compra)', () => entradaAlmacen(p), ''), b('Autorizar traslado a la tienda', () => trasladar(p)), b('Cambiar precios', () => cambiarPrecios(p)), b('Ajustar existencia', () => ajustar(p)), b('Editar nombre / unidad / estado', () => editarProd(p))), null);
+}
+function entradaAlmacen(p) {
+  formulario('Entrada al almacén', p.d + ' · existencia total ' + fq(p.st + p.sa) + ' ' + p.um + ' · costo actual ' + fm(p.costo), [
+    { n: 'cant', t: 'Cantidad comprada (' + p.um + ')', tipo: 'number', req: true }, { n: 'costo', t: 'Precio de costo de esta compra', tipo: 'number', req: true, ayuda: 'El costo se promedia con la existencia.' },
+    { n: 'precioVenta', t: 'Precio de venta', tipo: 'number', req: true, v: p.pv || '', ayuda: 'Queda como precio de venta del producto.' }, { n: 'proveedor', t: 'Proveedor' }], 'Registrar entrada', async v => {
+    if (!(v.cant > 0) || !(v.costo > 0) || !(v.precioVenta > 0)) return 'Cantidad, costo y precio de venta deben ser mayores que 0.';
+    v.idProd = p.id;
+    await operar(Object.assign({ tipo: 'entrada_almacen' }, v), 'Entrada de ' + fq(v.cant) + ' ' + p.um + ' de ' + p.d);
+  });
+}
+function trasladar(p) {
+  formulario('Autorizar traslado a la tienda', p.d + ' · en almacén: ' + fq(p.sa) + ' ' + p.um + '. Entra al inventario de la tienda cuando el dependiente lo valide.', [
+    { n: 'cant', t: 'Cantidad a trasladar', tipo: 'number', req: true }, { n: 'nota', t: 'Nota (opcional)' }], 'Autorizar', async v => {
+    if (!(v.cant > 0)) return 'Cantidad no válida.';
+    if (v.cant > p.sa) return 'En el almacén solo hay ' + fq(p.sa) + ' ' + p.um + '.';
+    await operar({ tipo: 'traslado', idProd: p.id, cant: v.cant, nota: v.nota }, 'Traslado de ' + fq(v.cant) + ' ' + p.um + ' de ' + p.d);
+  });
+}
+function cambiarPrecios(p) {
+  formulario('Precios de ' + p.d, 'Costo actual ' + fm(p.costo) + ' · venta actual ' + fm(p.pv), [
+    { n: 'costo', t: 'Precio de costo', tipo: 'number', req: true, v: p.costo }, { n: 'precioVenta', t: 'Precio de venta', tipo: 'number', req: true, v: p.pv }], 'Guardar precios', async v => {
+    if (!(v.precioVenta > 0) || v.costo < 0) return 'Precios no válidos.';
+    v.idProd = p.id;
+    await operar(Object.assign({ tipo: 'fijar_precios' }, v), 'Precios de ' + p.d);
+  });
+}
+function ajustar(p) {
+  formulario('Ajustar existencia', p.d + ' · tienda ' + fq(p.st) + ' · almacén ' + fq(p.sa) + ' ' + p.um, [
+    { n: 'ubicacion', t: 'Dónde', tipo: 'select', op: [['tienda', 'Tienda'], ['almacen', 'Almacén']], v: 'tienda' },
+    { n: 'nueva', t: 'Existencia correcta (cantidad real)', tipo: 'number', req: true }, { n: 'motivo', t: 'Motivo del ajuste', req: true }], 'Aplicar ajuste', async v => {
+    if (v.nueva < 0) return 'Cantidad no válida.';
+    v.idProd = p.id;
+    await operar(Object.assign({ tipo: 'ajuste' }, v), 'Ajuste de ' + p.d);
+  });
+}
+function editarProd(p) {
+  formulario('Editar producto', null, [{ n: 'descripcion', t: 'Descripción', req: true, v: p.d }, { n: 'um', t: 'Unidad de medida', req: true, v: p.um },
+    { n: 'activo', t: 'Estado', tipo: 'select', op: [['1', 'Activo'], ['0', 'Inactivo (no se vende)']], v: p.act ? '1' : '0' }], 'Guardar', async v => {
+    await operar({ tipo: 'editar_producto', idProd: p.id, descripcion: v.descripcion, um: v.um, activo: v.activo === '1' }, 'Producto actualizado: ' + v.descripcion);
+  });
+}
+
+/* ===================== PDF (sin librerías: se genera en el teléfono) ===================== */
+const HW = {32:278,33:278,34:355,35:556,36:556,37:889,38:667,39:191,40:333,41:333,42:389,43:584,44:278,45:333,46:278,47:278,58:278,59:278,60:584,61:584,62:584,63:556,64:1015,
+  65:667,66:667,67:722,68:722,69:667,70:611,71:778,72:722,73:278,74:500,75:667,76:556,77:833,78:722,79:778,80:667,81:778,82:722,83:667,84:611,85:722,86:667,87:944,88:667,89:667,90:611,
+  91:278,92:278,93:278,94:469,95:556,96:333,97:556,98:556,99:500,100:556,101:556,102:278,103:556,104:556,105:222,106:222,107:500,108:222,109:833,110:556,111:556,112:556,113:556,114:333,
+  115:500,116:278,117:556,118:500,119:722,120:500,121:500,122:500,123:334,124:260,125:334,126:584};
+for (let i = 48; i <= 57; i++) HW[i] = 556;
+function anchoTxt(t, sz, neg) {
+  let w = 0;
+  for (const ch of String(t).normalize('NFD').replace(/[̀-ͯ]/g, '')) w += HW[ch.charCodeAt(0)] || (neg ? 611 : 556);
+  return w * sz / 1000;
+}
+function latin(t) { return String(t).normalize('NFC').replace(/[^\x20-\x7e\xa1-\xff]/g, '?'); }
+function escPdf(t) { return latin(t).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+function recorta(t, ancho, sz, neg) {
+  t = latin(t);
+  if (anchoTxt(t, sz, neg) <= ancho) return t;
+  while (t.length > 1 && anchoTxt(t + '…', sz, neg) > ancho) t = t.slice(0, -1);
+  return t.replace(/\s+$/, '') + '...';
+}
+/* opc: {titulo, lineas:[texto], cols:[{t, w, al}], filas:[[...]], pie:[texto], casilla:indice de columna en blanco, total:[...fila final en negrita]} */
+function crearPDF(opc) {
+  const W = 595, H = 842, M = 36, RH = opc.casilla !== undefined ? 24 : 18, SZ = 10;
+  const util = W - 2 * M, cols = opc.cols.map(c => Object.assign({}, c, { px: c.w * util }));
+  const pags = []; let cur = null, y = 0;
+  const op = (t) => cur.push(t);
+  const texto = (x, yy, t, sz, neg) => op('BT /' + (neg ? 'F2' : 'F1') + ' ' + sz + ' Tf ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ' Td (' + escPdf(t) + ') Tj ET');
+  const linea = (x1, y1, x2, y2, g) => op((g || 0.75) + ' w ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' m ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' l S');
+  function celda(c, x, yy, t, neg) {
+    const pad = 4, tt = recorta(t, c.px - 2 * pad, SZ, neg), w = anchoTxt(tt, SZ, neg);
+    texto(c.al === 'r' ? x + c.px - pad - w : c.al === 'c' ? x + (c.px - w) / 2 : x + pad, yy, tt, SZ, neg);
+  }
+  function encabeza() {
+    op('0.90 0.93 0.94 rg ' + M + ' ' + (y - 16) + ' ' + util + ' 20 re f 0 g');
+    let x = M; cols.forEach(c => { celda(c, x, y - 11, c.t, true); x += c.px; });
+    y -= 20;
+  }
+  function pagina(primera) {
+    cur = []; pags.push(cur); y = H - M;
+    if (primera) {
+      texto(M, y - 14, opc.titulo, 16, true); y -= 24;
+      (opc.lineas || []).forEach(l => { texto(M, y - 10, l, 10, false); y -= 14; });
+      y -= 8;
+    } else { texto(M, y - 10, opc.titulo + ' (continuación)', 10, true); y -= 24; }
+    encabeza();
+  }
+  pagina(true);
+  function fila(f, neg) {
+    if (y - RH < M + 30) pagina(false);
+    let x = M; cols.forEach((c, i) => {
+      if (opc.casilla === i) op('0.6 w ' + (x + 6).toFixed(1) + ' ' + (y - RH + 4).toFixed(1) + ' ' + (c.px - 12).toFixed(1) + ' ' + (RH - 8) + ' re S');
+      else celda(c, x, y - RH + 7, f[i] === undefined ? '' : f[i], neg);
+      x += c.px;
+    });
+    linea(M, y - RH, M + util, y - RH, 0.4); y -= RH;
+  }
+  opc.filas.forEach(f => fila(f, false));
+  if (opc.total) fila(opc.total, true);
+  if (!opc.filas.length) { texto(M + 4, y - 14, 'Sin productos.', 10, false); y -= 20; }
+  y -= 10;
+  (opc.pie || []).forEach(l => { if (y < M + 40) pagina(false); texto(M, y - 10, l, 10, false); y -= 14; });
+  // ensamblar
+  const objs = []; const add = (c) => { objs.push(c); return objs.length; };
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add(''); // 2 pages (se completa)
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  pags.forEach((ops, n) => {
+    ops.push('BT /F1 8 Tf ' + (W / 2 - 30) + ' 18 Td (' + escPdf('Página ' + (n + 1) + ' de ' + pags.length) + ') Tj ET');
+    const cont = ops.join('\n');
+    const idC = objs.length + 2;
+    const idP = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + idC + ' 0 R >>');
+    add('<< /Length ' + cont.length + ' >>\nstream\n' + cont + '\nendstream');
+    kids.push(idP + ' 0 R');
+  });
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+  let out = '%PDF-1.4\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  const xr = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') +
+    'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+async function entregarPDF(bytes, nombre, titulo) {
+  const file = new File([bytes], nombre, { type: 'application/pdf' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: titulo }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(file), a = h('a', { href: url, download: nombre });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  aviso('PDF guardado en Descargas. Ábralo desde ahí y compártalo por WhatsApp.', 'ok', 9000);
+}
+const cabPDF = () => [nombreNeg() + ' · ' + fdia(hoy()) + ' ' + isoLocal(new Date()).slice(11, 16), 'Generado por: ' + S.sesion.usuario];
+function pdfHojaConteo() {
+  const ps = vista().prods.filter(p => p.act);
+  const b = crearPDF({ titulo: 'Hoja de conteo físico', lineas: cabPDF().concat(['Cuente cada producto y anote la cantidad en la casilla. Si no hay, escriba 0.']),
+    cols: [{ t: 'Producto', w: 0.55 }, { t: 'U/M', w: 0.13, al: 'c' }, { t: 'Cantidad contada', w: 0.32, al: 'c' }],
+    filas: ps.map(p => [p.d, p.um, '']), casilla: 2, pie: ['Contó: ____________________    Fecha: ____ / ____ / ________'] });
+  return entregarPDF(b, 'conteo_' + hoy() + '.pdf', 'Hoja de conteo');
+}
+function pdfInventario() {
+  const adm = esAdmin(), ps = vista().prods.filter(p => p.act && (adm || p.st > 0));
+  let vc = 0, vv = 0; ps.forEach(p => { const q = p.st + (p.sa || 0); vc += q * (p.costo || 0); vv += q * p.pv; });
+  const opc = adm
+    ? { cols: [{ t: 'Producto', w: 0.30 }, { t: 'U/M', w: 0.07, al: 'c' }, { t: 'Tienda', w: 0.12, al: 'r' }, { t: 'Almacén', w: 0.12, al: 'r' }, { t: 'Costo', w: 0.13, al: 'r' }, { t: 'Venta', w: 0.13, al: 'r' }, { t: 'Valor costo', w: 0.13, al: 'r' }],
+        filas: ps.map(p => [p.d, p.um, fq(p.st), fq(p.sa), fm(p.costo), fm(p.pv), fm((p.st + p.sa) * p.costo)]),
+        pie: ['Valor total a costo: ' + fm(vc) + '   ·   a venta: ' + fm(vv) + '   ·   ganancia estimada: ' + fm(vv - vc)] }
+    : { cols: [{ t: 'Producto', w: 0.52 }, { t: 'U/M', w: 0.10, al: 'c' }, { t: 'Existencia', w: 0.19, al: 'r' }, { t: 'Precio', w: 0.19, al: 'r' }],
+        filas: ps.map(p => [p.d, p.um, fq(p.st), fm(p.pv)]), pie: [] };
+  const b = crearPDF(Object.assign({ titulo: 'Inventario de la tienda', lineas: cabPDF() }, opc));
+  return entregarPDF(b, 'inventario_' + hoy() + '.pdf', 'Inventario');
+}
+function pdfInforme(inf) {
+  const adm = esAdmin();
+  const lineas = ['Cierre del ' + fdia(inf.dia) + ' ' + hora(inf.fecha) + ' · contó ' + inf.usuario, 'Revisado por ' + inf.revisadoPor + ' el ' + fdia((inf.fechaRev || '').slice(0, 10)) + ' ' + hora(inf.fechaRev)];
+  if (inf.nota) lineas.push('Nota: ' + inf.nota);
+  const pie = ['Faltante a precio de venta: ' + fm(inf.faltante) + '   ·   Sobrante: ' + fm(inf.sobrante)];
+  if (adm) pie.push('Faltante a costo: ' + fm(inf.costoFaltante) + '   ·   Sobrante a costo: ' + fm(inf.costoSobrante));
+  pie.push('Productos que no pasaron por el sistema. El inventario fue ajustado a lo contado.');
+  const b = crearPDF({ titulo: 'Informe de diferencias #' + inf.id, lineas,
+    cols: [{ t: 'Producto', w: 0.38 }, { t: 'Sistema', w: 0.15, al: 'r' }, { t: 'Contado', w: 0.15, al: 'r' }, { t: 'Diferencia', w: 0.15, al: 'r' }, { t: 'Valor', w: 0.17, al: 'r' }],
+    filas: inf.items.map(x => [x.d, fq(x.sis), fq(x.cont), (x.dif > 0 ? '+' : '') + fq(x.dif) + ' ' + x.um, fm(x.imp)]), pie });
+  return entregarPDF(b, 'informe_diferencias_' + inf.id + '.pdf', 'Informe de diferencias');
+}
+const btnPDF = (t, f) => h('button', { class: 'btn sec blk', style: 'margin-top:8px', onclick: f }, '📄 ' + t);
+
+/* ===================== CIERRE DEL PUNTO (dependiente) e INFORMES ===================== */
+function verInforme(inf) {
+  const admin = esAdmin();
+  const dif = inf.items.map(x => h('tr', null, h('td', null, x.d), h('td', { class: 'n' }, fq(x.sis)), h('td', { class: 'n' }, fq(x.cont)),
+    h('td', { class: 'n ' + (x.dif < 0 ? 'dif-n' : 'dif-p') }, (x.dif > 0 ? '+' : '') + fq(x.dif) + ' ' + x.um), h('td', { class: 'n' }, fm(x.imp))));
+  const c = h('div', null,
+    h('div', { class: 'ayuda' }, 'Conteo de ' + inf.usuario + ' · ' + fdia(inf.dia) + ' ' + hora(inf.fecha) + '. Revisado por ' + inf.revisadoPor + ' · ' + fdia((inf.fechaRev || '').slice(0, 10)) + ' ' + hora(inf.fechaRev)),
+    inf.nota ? h('div', { class: 'card', style: 'margin-top:8px;background:var(--ambf)' }, h('b', null, 'Nota: '), inf.nota) : null,
+    inf.items.length ? h('table', { style: 'margin-top:10px' }, h('tr', null, h('th', null, 'Producto'), h('th', { class: 'n' }, 'Sistema'), h('th', { class: 'n' }, 'Contado'), h('th', { class: 'n' }, 'Dif.'), h('th', { class: 'n' }, 'Valor')), dif) : h('p', null, 'Sin diferencias.'),
+    h('div', { class: 'grid2', style: 'margin-top:12px' }, h('div', { class: 'kpi' }, h('small', null, 'Faltante (a precio de venta)'), h('b', null, fm(inf.faltante))), h('div', { class: 'kpi' }, h('small', null, 'Sobrante'), h('b', null, fm(inf.sobrante)))),
+    admin ? h('div', { class: 'ayuda', style: 'margin-top:6px' }, 'Faltante a costo: ' + fm(inf.costoFaltante) + ' · sobrante a costo: ' + fm(inf.costoSobrante)) : null,
+    h('div', { class: 'ayuda', style: 'margin-top:8px' }, 'Productos que no pasaron por el sistema: ventas, entradas o salidas no registradas. El inventario ya fue ajustado a lo contado.'));
+  hoja('Informe de diferencias #' + inf.id, null, c, btnPDF('Compartir informe en PDF (WhatsApp)', () => pdfInforme(inf)));
+}
+function listaInformes() {
+  const inf = (S.snap && S.snap.informes) || [];
+  const w = h('div', null, h('h2', { class: 'sec' }, 'Informes de diferencias emitidos'));
+  if (!inf.length) { w.append(h('div', { class: 'card vacio' }, 'Aún no se ha emitido ningún informe.')); return w; }
+  w.append(h('div', { class: 'card' }, inf.map(x => h('div', { class: 'item', style: 'cursor:pointer', onclick: () => verInforme(x) },
+    h('div', { class: 'g' }, h('div', { class: 'n' }, 'Cierre del ' + fdia(x.dia) + ' · ' + hora(x.fecha)), h('div', { class: 's' }, x.items.length + ' producto(s) con diferencia · revisó ' + x.revisadoPor)),
+    h('div', { class: 'r' }, x.faltante > 0 ? h('div', { class: 'dif-n' }, '− ' + fm(x.faltante)) : null, x.sobrante > 0 ? h('div', { class: 'dif-p' }, '+ ' + fm(x.sobrante)) : null)))));
+  return w;
+}
+let filtroSinContar = false;
+function pantallaCierre() {
+  const V = vista(), c = h('div', null);
+  const ps = V.prods.filter(p => p.act);
+  const clave = 'borrador.' + S.sesion.usuario;
+  const borrador = LS.get(clave, {});
+  const enRev = (S.snap.enRevision || []);
+  const pendLocal = pendientesDe('conteo_dia');
+  if (pendLocal.length) c.append(h('div', { class: 'card', style: 'background:var(--ambf)' }, '⚠ Su cierre está guardado en el teléfono y aún no llegó al servidor. Se enviará solo al haber conexión.'));
+  else if (enRev.length) c.append(h('div', { class: 'card', style: 'background:var(--verc)' }, h('b', null, '⏳ Cierre enviado, en revisión del administrador'), h('div', { class: 'ayuda' }, enRev.map(x => fdia(x.dia) + ' ' + hora(x.fecha) + ' · ' + x.usuario + ' · ' + x.n + ' productos').join(' | '))));
+  const info = h('div', { class: 'card' }, h('h3', null, 'Cierre del punto'),
+    h('div', { class: 'ayuda' }, 'Cuando decida cerrar, cuente físicamente cada producto y anote lo que hay. Debe contar todos (si no hay, escriba 0). No se muestra la cantidad del sistema. Al terminar, el administrador recibe el aviso, revisa las diferencias y decide si ajusta el inventario.'));
+  const prog = h('div', { class: 'ayuda', style: 'font-weight:700;margin-top:6px' });
+  const lst = h('div', null);
+  const btn = h('button', { class: 'btn blk', style: 'margin-top:12px' }, 'Enviar cierre al administrador');
+  const busca = h('input', { type: 'search', placeholder: 'Buscar producto…', oninput: () => pintar() });
+  const chk = h('input', { type: 'checkbox', style: 'width:auto', checked: filtroSinContar, onchange: e => { filtroSinContar = e.target.checked; pintar(); } });
+  function faltan() { return ps.filter(p => { const v = num(borrador[p.id] === undefined ? '' : borrador[p.id]); return isNaN(v) || v < 0; }); }
+  function progreso() { const f = faltan(); prog.textContent = 'Contados: ' + (ps.length - f.length) + ' de ' + ps.length + (f.length ? ' · faltan ' + f.length : ' · ✔ completo'); btn.disabled = f.length > 0 || !ps.length; }
+  function pintar() {
+    lst.replaceChildren();
+    const f = busca.value.toLowerCase();
+    const sin = new Set(faltan().map(p => p.id));
+    ps.filter(p => p.d.toLowerCase().includes(f) && (!filtroSinContar || sin.has(p.id))).forEach(p => {
+      const inp = h('input', { type: 'text', inputmode: 'decimal', placeholder: '—', style: 'width:92px;text-align:center', value: borrador[p.id] === undefined ? '' : borrador[p.id],
+        oninput: e => { borrador[p.id] = e.target.value; LS.set(clave, borrador); progreso(); } });
+      lst.append(h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, p.d), h('div', { class: 's' }, 'Unidad: ' + p.um)), inp));
+    });
+    if (!lst.children.length) lst.append(h('div', { class: 'vacio' }, filtroSinContar ? 'No quedan productos sin contar.' : 'Sin resultados.'));
+  }
+  btn.addEventListener('click', async () => {
+    const cs = {}; ps.forEach(p => { cs[p.id] = num(borrador[p.id]); });
+    if (!await confirmar('Enviar cierre', 'Se enviarán ' + ps.length + ' conteos al administrador. Después no podrá modificarlos. ¿Enviar?', 'Enviar')) return;
+    btn.disabled = true;
+    const r = await operar({ tipo: 'conteo_dia', conteos: cs, dia: hoy() }, 'Cierre del punto (' + ps.length + ' productos)');
+    if (r.ok) { LS.set(clave, {}); render(); }
+  });
+  info.append(btnPDF('Hoja de conteo en PDF (para imprimir o enviar)', pdfHojaConteo));
+  c.append(info, h('div', { class: 'card' }, busca, h('label', { class: 'f', style: 'display:flex;gap:8px;align-items:center' }, chk, 'Mostrar solo los que faltan por contar'), prog, lst, btn), listaInformes());
+  pintar(); progreso();
+  return c;
+}
+
+/* ===================== CONTROL (admin): traslados y conteos ===================== */
+function pantallaControl() {
+  const V = vista();
+  const c = h('div', null, h('h2', { class: 'sec' }, 'Traslados pendientes de validar en la tienda'));
+  if (!V.traslados.length) c.append(h('div', { class: 'card vacio' }, 'No hay traslados pendientes.'));
+  else c.append(h('div', { class: 'card' }, V.traslados.map(t => h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, t.d), h('div', { class: 's' }, fq(t.cant) + ' ' + t.um + ' · ' + fdia((t.fecha || '').slice(0, 10)) + (t.nota ? ' · ' + t.nota : ''))),
+    h('button', { class: 'btn peq pel', onclick: async () => { if (await confirmar('Anular traslado', 'El producto vuelve al almacén. ¿Anular?', 'Anular', true)) operar({ tipo: 'anular_traslado', idTraslado: t.id }, 'Traslado anulado'); } }, 'Anular')))));
+  c.append(h('h2', { class: 'sec' }, 'Cierres del punto por revisar'));
+  const yaRev = new Set(pendientesDe('revisar_cierre').map(o => o.idCierre));
+  const cs = (S.snap.cierres || []).filter(x => !yaRev.has(x.id));
+  if (!cs.length) c.append(h('div', { class: 'card vacio' }, 'No hay cierres pendientes de revisión.'));
+  cs.forEach(ci => {
+    const difs = ci.lista.filter(x => x.dif !== 0);
+    const val = x => { const p = vista().prods.find(q => q.id === x.id); return p ? x.dif * p.pv : 0; };
+    const fal = difs.filter(x => x.dif < 0).reduce((a, x) => a - val(x), 0), sob = difs.filter(x => x.dif > 0).reduce((a, x) => a + val(x), 0);
+    c.append(h('div', { class: 'card' }, h('h3', null, '🔔 Cierre del ' + fdia(ci.dia) + ' · ' + hora(ci.fecha)), h('div', { class: 'ayuda' }, 'Contó: ' + ci.usuario + ' · vendido ese día ' + fm(ci.vendido) + ' · ' + ci.lista.length + ' producto(s) contados · ' + difs.length + ' con diferencia'),
+      difs.length ? h('table', { style: 'margin-top:8px' }, h('tr', null, h('th', null, 'Producto'), h('th', { class: 'n' }, 'Sistema'), h('th', { class: 'n' }, 'Contado'), h('th', { class: 'n' }, 'Dif.'), h('th', { class: 'n' }, 'Valor')),
+        difs.map(x => h('tr', null, h('td', null, x.d), h('td', { class: 'n' }, fq(x.sis)), h('td', { class: 'n' }, fq(x.cont)), h('td', { class: 'n ' + (x.dif < 0 ? 'dif-n' : 'dif-p') }, (x.dif > 0 ? '+' : '') + fq(x.dif)), h('td', { class: 'n' }, fm(val(x)))))) : h('div', { class: 'ayuda' }, 'Sin diferencias.'),
+      difs.length ? h('div', { class: 'ayuda', style: 'margin-top:6px' }, 'Faltante a precio de venta: ' + fm(fal) + ' · Sobrante: ' + fm(sob)) : null,
+      h('div', { class: 'ayuda', style: 'margin-top:6px' }, 'Si ajusta, el inventario de la tienda queda igual a lo contado y se emite un informe que verán usted y el dependiente.'),
+      h('div', { class: 'fila2', style: 'margin-top:12px' },
+        h('button', { class: 'btn', style: 'flex:1', onclick: () => formulario('Ajustar inventario', difs.length + ' diferencia(s) se corregirán y se emitirá el informe.', [{ n: 'nota', t: 'Nota para el informe (opcional)', tipo: 'area' }], 'Ajustar y emitir informe', async v => { operar({ tipo: 'revisar_cierre', idCierre: ci.id, aplicar: true, nota: v.nota }, 'Inventario ajustado e informe emitido'); }) }, 'Ajustar inventario'),
+        h('button', { class: 'btn sec', onclick: () => formulario('No ajustar', 'El inventario del sistema no cambia y no se emite informe.', [{ n: 'nota', t: 'Motivo (opcional)', tipo: 'area' }], 'Cerrar sin ajustar', async v => { operar({ tipo: 'revisar_cierre', idCierre: ci.id, aplicar: false, nota: v.nota }, 'Cierre revisado sin ajustar'); }) }, 'No ajustar'))));
+  });
+  c.append(listaInformes());
+  return c;
+}
+
+/* ===================== MAS (admin) ===================== */
+function pantallaMas() {
+  const c = h('div', null);
+  const bt = (t, f) => h('button', { class: 'btn sec blk', style: 'margin-bottom:8px;text-align:left', onclick: f }, t);
+  c.append(h('h2', { class: 'sec' }, 'Mi negocio'), h('div', { class: 'card' }, h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 's' }, 'Nombre del punto (aparece como título en la app)'),
+    h('div', { class: 'n' }, S.snap.nombre || S.cola.some(o => o.tipo === 'fijar_nombre') ? nombreNeg() : 'Sin definir')),
+    h('button', { class: 'btn peq', onclick: () => formulario('Nombre del punto', 'Se muestra como título para todos los usuarios.', [{ n: 'nombre', t: 'Nombre del punto', req: true, v: S.snap.nombre || '' }], 'Guardar', async v => {
+      if (v.nombre.length < 2 || v.nombre.length > 40) return 'El nombre debe tener entre 2 y 40 letras.';
+      await operar({ tipo: 'fijar_nombre', nombre: v.nombre }, 'Nombre del punto actualizado');
+    }) }, 'Cambiar'))),
+    h('h2', { class: 'sec' }, 'Operaciones'), bt('💵 Retiro del punto', retiroPunto), bt('📈 Ventas por rango de fechas y ganancias', consultaRango),
+    h('h2', { class: 'sec' }, 'Usuarios'));
+  const us = (S.snap.usuarios || []);
+  c.append(h('div', { class: 'card' }, us.map(u => h('div', { class: 'item' }, h('div', { class: 'g' }, h('div', { class: 'n' }, u.usuario), h('div', { class: 's' }, u.rol + (u.activo ? '' : ' · desactivado'))),
+    h('button', { class: 'btn peq sec', onclick: () => cambiarClave(u.usuario) }, 'Clave'),
+    h('button', { class: 'btn peq ' + (u.activo ? 'pel' : ''), onclick: () => operar({ tipo: 'estado_usuario', usuario: u.usuario, activo: !u.activo }, (u.activo ? 'Desactivado ' : 'Activado ') + u.usuario) }, u.activo ? 'Desactivar' : 'Activar'))),
+    h('button', { class: 'btn blk', style: 'margin-top:10px', onclick: nuevoUsuario }, '＋ Nuevo usuario')));
+  const rs = S.snap.respaldo;
+  c.append(h('h2', { class: 'sec', style: 'color:var(--rojo)' }, 'Zona de riesgo'), h('div', { class: 'card', style: 'border:1px solid #f1a9a3' },
+    h('div', { class: 'ayuda' }, 'Borra los datos del punto (por ejemplo, para empezar de cero). Antes crea una copia de seguridad en su Google Drive.'),
+    rs ? h('div', { class: 'ayuda', style: 'margin-top:6px' }, 'Último respaldo: ' + fdia((rs.fecha || '').slice(0, 10)) + ' ' + hora(rs.fecha) + ' · ', h('a', { href: rs.url, target: '_blank', rel: 'noopener' }, 'abrir')) : null,
+    h('button', { class: 'btn pel blk', style: 'margin-top:10px', onclick: vaciarBase }, 'Vaciar base de datos…')));
+  return c;
+}
+async function vaciarBase() {
+  if (S.cola.length) await sincronizar();
+  if (S.cola.length) { aviso('Hay operaciones sin sincronizar. Conéctese y sincronice antes de vaciar la base de datos.', 'err'); return; }
+  const campos = [
+    { n: 'modo', t: 'Qué desea borrar', tipo: 'select', v: 'movimientos', op: [['movimientos', 'Solo movimientos (conserva productos)'], ['todo', 'Todo (incluye los productos)']] },
+    { n: 'frase', t: 'Escriba la palabra VACIAR para confirmar', req: true, ph: 'VACIAR' },
+    { n: 'clave', t: 'Su clave de administrador', tipo: 'password', req: true }];
+  formulario('⚠ Vaciar base de datos', 'Antes de borrar, el sistema crea una copia de seguridad completa en su Google Drive con todos los movimientos. «Solo movimientos» conserva los productos y sus precios, con las existencias en 0; «Todo» borra también los productos. Se conservan los usuarios y el nombre del punto. Asegúrese de que el dependiente ya sincronizó sus operaciones.', campos, 'Crear respaldo y vaciar', async v => {
+    if (v.frase.trim().toUpperCase() !== 'VACIAR') return 'Escriba la palabra VACIAR.';
+    if (!await confirmar('Última confirmación', 'Va a borrar ' + (v.modo === 'todo' ? 'TODOS los datos, incluidos los productos' : 'todos los movimientos y poner las existencias en 0') + '. Se creará primero la copia de seguridad. ¿Continuar?', 'Sí, vaciar', true)) return 'Cancelado. No se borró nada.';
+    let r;
+    try { r = await pedir({ accion: 'vaciar', usuario: S.sesion.usuario, token: S.sesion.token, frase: v.frase, modo: v.modo, confirmToken: await tokenDe(S.sesion.usuario, v.clave) }, 90000); }
+    catch (e) { return 'Sin conexión con el servidor. No se borró nada.'; }
+    if (!r.ok) return r.error || 'No se pudo vaciar. No se borró nada.';
+    S.snap = r.snapshot; S.rech = []; guardar(); render();
+    hoja('✔ Base de datos vaciada', null, h('div', null, h('p', null, 'La copia de seguridad se guardó en su Google Drive:'), h('p', null, h('b', null, r.respaldo.nombre)),
+      h('a', { href: r.respaldo.url, target: '_blank', rel: 'noopener', class: 'btn blk', style: 'display:block;text-align:center;text-decoration:none' }, 'Abrir la copia de seguridad')), null);
+  });
+}
+function retiroPunto() {
+  formulario('Retiro del punto', 'Dinero que se saca del efectivo vendido. Se descuenta del efectivo neto del día.', [{ n: 'importe', t: 'Importe', tipo: 'number', req: true }, { n: 'concepto', t: 'Concepto (para qué es)', req: true }], 'Registrar retiro', async v => {
+    if (!(v.importe > 0)) return 'Importe no válido.';
+    await operar({ tipo: 'retiro_punto', importe: v.importe, concepto: v.concepto }, 'Retiro del punto ' + fm(v.importe));
+  });
+}
+function nuevoUsuario() {
+  formulario('Nuevo usuario', null, [{ n: 'usuario', t: 'Nombre de usuario (3 a 20, sin espacios)', req: true }, { n: 'rol', t: 'Rol', tipo: 'select', op: [['dependiente', 'Dependiente'], ['admin', 'Administrador']], v: 'dependiente' },
+    { n: 'clave', t: 'Clave', tipo: 'password', im: 'numeric', req: true }], 'Crear usuario', async v => {
+    if (!/^[A-Za-z0-9._-]{3,20}$/.test(v.usuario)) return 'Usuario no válido.';
+    if (v.clave.length < 4) return 'La clave debe tener al menos 4 caracteres.';
+    const token = await tokenDe(v.usuario, v.clave);
+    await operar({ tipo: 'crear_usuario', usuario: v.usuario, rol: v.rol, token }, 'Usuario ' + v.usuario + ' creado');
+  });
+}
+function consultaRango() {
+  const d = hoy(), ini = d.slice(0, 8) + '01';
+  formulario('Ventas por rango', 'Requiere conexión con el servidor.', [{ n: 'desde', t: 'Desde', tipo: 'date', v: ini, req: true }, { n: 'hasta', t: 'Hasta', tipo: 'date', v: d, req: true }], 'Consultar', async v => {
+    try {
+      const r = await pedir({ accion: 'rango', usuario: S.sesion.usuario, token: S.sesion.token, desde: v.desde, hasta: v.hasta }, 20000);
+      if (!r.ok) return r.error || 'No se pudo consultar.';
+      mostrarRango(r.rango);
+    } catch (e) { return 'Sin conexión con el servidor.'; }
+  });
+}
+function mostrarRango(g) {
+  const c = h('div', null,
+    h('div', { class: 'grid2' }, h('div', { class: 'kpi' }, h('small', null, 'Vendido'), h('b', null, fm(g.total.vendido))), h('div', { class: 'kpi' }, h('small', null, 'Ganancia'), h('b', null, fm(g.total.ganancia))),
+      h('div', { class: 'kpi' }, h('small', null, 'Ventas'), h('b', null, g.total.ventas)), h('div', { class: 'kpi' }, h('small', null, 'Retiros del punto'), h('b', null, fm(g.total.retiros)))),
+    h('h3', { style: 'margin-top:14px' }, 'Por día'),
+    h('table', null, h('tr', null, h('th', null, 'Día'), h('th', { class: 'n' }, 'Vendido'), h('th', { class: 'n' }, 'Efec.'), h('th', { class: 'n' }, 'Transf.'), h('th', { class: 'n' }, 'Gan.')),
+      g.dias.map(x => h('tr', null, h('td', null, fdia(x.dia)), h('td', { class: 'n' }, fm(x.vendido)), h('td', { class: 'n' }, fm(x.efectivo)), h('td', { class: 'n' }, fm(x.transferencias)), h('td', { class: 'n' }, fm(x.ganancia))))),
+    h('h3', { style: 'margin-top:14px' }, 'Productos por ganancia'),
+    h('table', null, h('tr', null, h('th', null, 'Producto'), h('th', { class: 'n' }, 'Cant.'), h('th', { class: 'n' }, 'Gan.'), h('th', { class: 'n' }, '%')),
+      g.ranking.map(x => h('tr', null, h('td', null, x.d), h('td', { class: 'n' }, fq(x.cant)), h('td', { class: 'n' }, fm(x.gan)), h('td', { class: 'n' }, x.pct + '%')))));
+  hoja('Del ' + fdia(g.desde) + ' al ' + fdia(g.hasta), null, c, null);
+}
+
+/* ===================== estructura general ===================== */
+const TABS_DEP = [['vender', '🛒', 'Vender'], ['recibir', '📦', 'Recibir'], ['resumen', '📋', 'Resumen'], ['inventario', '🏷️', 'Inventario'], ['cierre', '🔒', 'Cierre']];
+const TABS_ADM = [['resumen', '📋', 'Resumen'], ['inventario', '🏷️', 'Productos'], ['control', '✅', 'Control'], ['mas', '⋯', 'Más']];
+function render() {
+  const raiz = $('#raiz');
+  document.title = nombreNeg();
+  const y = window.scrollY;
+  raiz.replaceChildren();
+  if (!S.sesion) { raiz.append(pantallaLogin()); return; }
+  if (!S.snap) { raiz.append(barraSuperior(), h('main', null, h('div', { class: 'card vacio' }, 'Descargando datos…'))); pintarEstado(); return; }
+  const tabs = esAdmin() ? TABS_ADM : TABS_DEP;
+  if (!tabs.some(t => t[0] === S.tab)) S.tab = tabs[0][0];
+  const pantallas = { cierre: pantallaCierre, vender: pantallaVender, recibir: pantallaRecibir, resumen: pantallaResumen, inventario: pantallaInventario, control: pantallaControl, mas: pantallaMas };
+  const nTr = vista().traslados.length, nCi = (S.snap.cierres || []).length;
+  const insig = { recibir: nTr, control: nTr + nCi };
+  raiz.append(barraSuperior(), ...banners(), h('main', null, pantallas[S.tab]()),
+    h('nav', { class: 'tabs' }, tabs.map(t => h('button', { class: S.tab === t[0] ? 'on' : '', onclick: () => { S.tab = t[0]; S.filtro = ''; render(); window.scrollTo(0, 0); } },
+      h('span', { class: 'ic' }, t[1]), t[2], insig[t[0]] ? h('span', { class: 'bd' }, insig[t[0]]) : null))));
+  pintarEstado();
+  window.scrollTo(0, y);
+}
+
+/* ===================== arranque ===================== */
+window.addEventListener('online', () => sincronizar());
+window.addEventListener('offline', () => { S.enLinea = false; render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.sesion) sincronizar(); });
+setInterval(() => { if (S.sesion && (S.cola.length || Date.now() - Date.parse(S.ultSync || 0) > 120000)) sincronizar(); }, 30000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+render();
+if (S.sesion) sincronizar();
+window.__S = S; // para pruebas
+</script>
+</body>
+</html>
